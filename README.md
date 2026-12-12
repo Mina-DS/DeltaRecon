@@ -6,6 +6,14 @@ on what changed since the last run.
 
 It is a terminal tool: one command does a full run and exits, so you can run it by hand or schedule it with cron.
 
+## Installation
+
+git clone https://github.com/Mina-DS/DeltaRecon.git
+cd DeltaRecon
+./setup.sh
+echo "yourdomain.com" > domains.txt
+./run.sh -l domains.txt
+
 ## Quick mode: just give it a list of domains
 
 No config file needed:
@@ -94,18 +102,6 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
 ```
 
-Warning: the Python package `httpx` installs a command with the same name. `deltarecon check-tools`
-detects this, and the pipeline refuses to start if the wrong one is found.
-
-## Quick start with a config file (several programs, custom scope rules)
-
-```bash
-deltarecon init                 # writes config.yaml and creates recon.db
-nano config.yaml                # set your program's domains and scope rules
-deltarecon check-tools          # confirm every tool is found
-deltarecon scope-test example admin.example.com www.example.com
-deltarecon run example          # first run is a baseline: it records, but does not flood you with alerts
-deltarecon run example          # later runs report only what is new or changed
 ```
 
 ## Commands
@@ -172,20 +168,3 @@ A lock file prevents overlapping runs. Stale locks from crashed processes are cl
 - Only test programs and targets you are authorized to test, and re-read each program's rules on automated scanning.
 - Keep `rate_limit` low. It applies to httpx, katana and nuclei. subfinder, assetfinder and gau query third-party sources, not the target.
 - Nuclei findings are leads, not confirmed vulnerabilities. Verify manually before reporting.
-
-## Development
-
-```bash
-pip install -e '.[dev]'
-pytest
-```
-
-The end-to-end test in `tests/test_pipeline.py` replaces the real tools with small stub scripts, so it runs
-with no network access. It covers baseline runs, new-host detection, scope dropping, the two-miss "gone" rule,
-status changes, stage subsets and missing-tool handling.
-
-## Extending
-
-Add a tool by writing a function in `stages/` that takes the config and returns normalized data, then call it
-from `pipeline.py`. To add amass back as a deep-scan option, add a block to `enumerate_subdomains()` next to the
-assetfinder one.
