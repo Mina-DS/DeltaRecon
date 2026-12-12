@@ -86,43 +86,8 @@ with `./run.sh` (it sets up PATH for you, which also makes cron simpler):
 ```
 
 `requirements.txt` lists only the Python dependency (PyYAML). The recon tools are Go programs, which
-is why `setup.sh` exists. Use `bash setup.sh --skip-tools` to set up the Python side only.
+is why `setup.sh` exists.
 
-The manual steps are below if you prefer them.
-
-## Install
-
-```bash
-# 1. External tools (needs Go). Make sure $(go env GOPATH)/bin is FIRST on your PATH.
-go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
-go install github.com/tomnomnom/assetfinder@latest
-go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest
-go install github.com/projectdiscovery/katana/cmd/katana@latest
-go install github.com/lc/gau/v2/cmd/gau@latest
-go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
-nuclei -update-templates
-
-# 2. This project
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e .
-```
-
-```
-
-## Commands
-
-```
-deltarecon init [--force]
-deltarecon check-tools
-deltarecon scope-test PROGRAM_OR_DOMAIN HOST_OR_URL...
-deltarecon [run] -l FILE | -d DOMAIN [-x PATTERNS] [--stages ...] [--no-notify] [--no-report]
-deltarecon run [PROGRAM_OR_DOMAIN | --all] [--stages enum,probe,discover,scan] [--no-notify] [--no-report]
-deltarecon diff PROGRAM_OR_DOMAIN [--run N]
-deltarecon list hosts|urls|findings PROGRAM_OR_DOMAIN [--alive]
-deltarecon report PROGRAM_OR_DOMAIN [--out report.md]
-```
-
-Exit codes: `0` success, `1` error, `2` another run holds the lock (safe for cron to ignore).
 
 ## Scope rules
 
