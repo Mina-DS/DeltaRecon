@@ -1,0 +1,26 @@
+# deltarecon configuration
+database: recon.db
+reports_dir: reports
+rate_limit: 20          # max requests per second for httpx, katana and nuclei. Stay within each program's rules.
+tool_timeout: 900       # seconds allowed per external tool call
+max_urls: 5000          # cap on discovered URLs stored per program per run
+nuclei_severity: [medium, high, critical]
+
+tools:                  # change these if a binary has a different name or path
+  subfinder: subfinder
+  assetfinder: assetfinder
+  httpx: httpx          # must be ProjectDiscovery httpx (Go), not the Python library
+  katana: katana
+  gau: gau
+  nuclei: nuclei
+
+notify:
+  kind: discord                    # discord or slack
+  webhook_env: RECON_WEBHOOK_URL   # name of the environment variable holding the webhook URL
+
+programs:
+  - name: example
+    domains: [example.com]
+    in_scope: ["example.com", "*.example.com"]
+    out_of_scope: ["admin.example.com", "*.internal.example.com"]
+    stages: [enum, probe, discover, scan]

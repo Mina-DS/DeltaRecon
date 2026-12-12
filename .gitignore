@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+recon.db*
+reports/
+config.yaml
+domains.txt
+run.sh
+.deltarecon.lock

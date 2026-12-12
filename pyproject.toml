@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deltarecon"
+version = "0.1.0"
+description = "Small recon orchestrator with scope enforcement and change detection for authorized bug bounty and pentesting work"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+deltarecon = "deltarecon.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["deltarecon*"]

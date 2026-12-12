@@ -1,0 +1,4 @@
+# One domain per line. Blank lines and # comments are ignored.
+# Only list domains you are authorized to test.
+example.com
+example.org
