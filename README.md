@@ -8,15 +8,16 @@ It is a terminal tool: one command does a full run and exits, so you can run it 
 
 ## Installation
 
+```bash
 git clone https://github.com/Mina-DS/DeltaRecon.git
-
 cd DeltaRecon
-
 ./setup.sh
-
 echo "yourdomain.com" > domains.txt
-
 ./run.sh -l domains.txt
+```
+
+`setup.sh` installs everything the tool needs, including the recon tools, and takes a few minutes.
+Requires Linux and an internet connection. On Windows, use WSL.
 
 ## Quick mode: just give it a list of domains
 
